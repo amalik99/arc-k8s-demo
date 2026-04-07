@@ -12,15 +12,21 @@
 | Framework | License | Stars | Chat | Agents | MCP | RAG | Multi-Model | Self-Host | Web UI | Commercial OK |
 |-----------|---------|-------|------|--------|-----|-----|-------------|-----------|--------|---------------|
 | **LibreChat** | MIT | 34k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
-| **AnythingLLM** | MIT | 54k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
-| **LobeChat** | Apache 2.0* | 60k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Partial* |
+| **AnythingLLM** | MIT | 58k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
+| **Langflow** | MIT | 147k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
+| **LobeChat** | Apache 2.0* | 68k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Partial* |
 | **better-chatbot** | MIT | 4k+ | Yes | Yes | Yes | No | Yes | Yes | Yes | **Fully** |
 | **Flowise** | Apache 2.0 | 35k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
 | **Chainlit** | Apache 2.0 | 8k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
-| **Jan** | Apache 2.0 | 28k+ | Yes | No | No | No | Yes | Yes | Desktop | **Fully** |
+| **Jan** | AGPL-3.0 | 42k+ | Yes | Limited | Yes | No | Yes | Yes | Desktop | **No** |
+| **Vercel AI SDK** | Apache 2.0 | 23k+ | SDK | Yes | Yes | Via ext | Yes | N/A | No (SDK) | **Fully** |
+| **HuggingChat (chat-ui)** | Apache 2.0 | 11k+ | Yes | Limited | Yes | Limited | Yes | Yes | Yes | **Fully** |
+| **Botpress** | MIT | 15k+ | Yes | Yes | No | Limited | Yes | Yes | Yes | **Fully** |
+| **PrivateGPT** | Apache 2.0 | 57k+ | Yes | No | No | Yes | Yes | Yes | Yes | **Fully** |
+| **Quivr** | Apache 2.0 | 39k+ | Yes | Limited | No | Yes | Yes | Yes | Yes | **Fully** |
+| **Big-AGI** | MIT | 7k+ | Yes | Limited | No | Limited | Yes | Yes | Yes | **Fully** |
 | **Open WebUI** | Custom* | 127k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Partial* |
-| **Dify** | Apache 2.0* | 90k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Partial* |
-| **Langflow** | MIT | 55k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | **Fully** |
+| **Dify** | Apache 2.0* | 137k+ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Partial* |
 
 *\* = Has additional restrictions, see details below*
 
@@ -136,25 +142,26 @@ Best for visual/no-code AI workflow building. Great for rapid prototyping agent 
 ### 5. Langflow
 - **GitHub**: https://github.com/langflow-ai/langflow
 - **License**: MIT (fully permissive)
-- **Stars**: 55,000+
+- **Stars**: 147,000+
 - **Language/Stack**: Python, React
 
 #### Key Features
-- Visual flow builder for AI applications
-- MCP support
-- Agent capabilities
+- Visual node-based flow builder
+- Full MCP support (client + server, Streamable HTTP in v1.7)
+- Agent capabilities (including IBM CUGA agents)
 - RAG pipelines
 - Multi-model support
 - Python-based (easy to extend)
 - API-first design
 - Component marketplace
+- Desktop app (v1.8+)
 - Maintained by DataStax (now IBM)
 
 #### Commercial Use
 **Fully allowed.** MIT license.
 
 #### Why Choose Langflow
-Best for Python-centric teams wanting a visual builder with strong enterprise backing.
+Most starred framework on this list. Best for Python-centric teams wanting a visual builder with strong enterprise backing.
 
 ---
 
@@ -183,34 +190,86 @@ Best for Python developers building custom conversational AI. Lightweight and fa
 
 ---
 
-### 7. Jan
-- **GitHub**: https://github.com/janhq/jan
+### 7. Vercel AI SDK
+- **GitHub**: https://github.com/vercel/ai
 - **License**: Apache 2.0 (fully permissive)
-- **Stars**: 28,000+
-- **Language/Stack**: TypeScript, Electron
+- **Stars**: 23,000+
+- **Language/Stack**: TypeScript
 
 #### Key Features
-- 100% offline/local operation
-- Desktop app (Windows, Mac, Linux)
-- Multi-model support (GGUF models, OpenAI API)
-- Privacy-first architecture
-- Extensions system
-- OpenAI-compatible API server
+- Full MCP support (OAuth, resources, prompts, elicitation)
+- Agent framework with tool execution
+- Multi-model (all major providers)
+- Streaming and structured output
+- Middleware system
+
+#### Commercial Use
+**Fully allowed.** Apache 2.0.
+
+#### Note
+This is a **development SDK**, not a deployable app. Pair with Next.js to build your own UI. Maximum flexibility but requires development effort.
+
+---
+
+### 8. HuggingChat (chat-ui)
+- **GitHub**: https://github.com/huggingface/chat-ui
+- **License**: Apache 2.0 (fully permissive)
+- **Stars**: 11,000+
+- **Language/Stack**: TypeScript (SvelteKit)
+
+#### Key Features
+- MCP server support for tool use
+- Multi-model via Omni router
+- Community Tools ecosystem
+- Streaming responses
+- Self-hostable
+
+#### Commercial Use
+**Fully allowed.** Apache 2.0.
+
+---
+
+### 9. PrivateGPT
+- **GitHub**: https://github.com/zylon-ai/private-gpt
+- **License**: Apache 2.0 (fully permissive)
+- **Stars**: 57,000+
+- **Language/Stack**: Python (FastAPI + LlamaIndex)
+
+#### Key Features
+- Privacy-first document Q&A
+- RAG pipeline (core strength)
+- Offline/local operation
+- OpenAI-compatible API
 
 #### Commercial Use
 **Fully allowed.** Apache 2.0.
 
 #### Limitations
-- No MCP support currently
-- No built-in agent framework
-- Desktop-only (no web UI for multi-user)
+- No MCP support, no agents - focused purely on RAG/document chat
 
-#### Why Choose Jan
-Best for privacy-focused local LLM usage. Not ideal if you need MCP/agents.
+---
+
+### 10. Botpress
+- **GitHub**: https://github.com/botpress/botpress
+- **Stars**: 15,000+
+- **License**: MIT (current version)
+- **Language/Stack**: TypeScript
+
+#### Key Features
+- Visual flow builder
+- Agent capabilities
+- Multi-channel (webchat, Slack, Teams, etc.)
+- Multi-model support
+- Plugin architecture
+
+#### Commercial Use
+**Fully allowed.** MIT license. (Legacy v12 was AGPL - avoid that version.)
 
 ---
 
 ## TIER 2: MOSTLY PERMISSIVE (Some Restrictions)
+
+> **WARNING: Jan (AGPL-3.0)** - Despite being popular (42k+ stars), Jan uses AGPL-3.0 which **requires source code disclosure** for derivative works and network-accessible deployments. **Not suitable for commercial closed-source products.**
 
 These have open-source bases but with additional conditions for certain use cases.
 
@@ -290,10 +349,11 @@ These have open-source bases but with additional conditions for certain use case
 | Priority | Framework | Why |
 |----------|-----------|-----|
 | **#1** | **LibreChat** | MIT, most complete (agents + MCP + chat + multi-model + enterprise auth) |
-| **#2** | **AnythingLLM** | MIT, all-in-one with RAG + agents + MCP + no-code builder |
-| **#3** | **better-chatbot** | MIT, modern stack, visual workflows + MCP + agents + voice |
-| **#4** | **Flowise** | Apache 2.0, visual builder, great for agent pipelines |
-| **#5** | **Langflow** | MIT, Python-based visual builder, enterprise-backed |
+| **#2** | **Langflow** | MIT, 147k+ stars, visual builder + MCP + agents + RAG, enterprise-backed |
+| **#3** | **AnythingLLM** | MIT, all-in-one with RAG + agents + MCP + no-code builder |
+| **#4** | **better-chatbot** | MIT, modern stack, visual workflows + MCP + agents + voice |
+| **#5** | **Flowise** | Apache 2.0, visual builder, great for agent pipelines |
+| **#6** | **Vercel AI SDK** | Apache 2.0, best TypeScript SDK for building custom AI apps with MCP |
 
 ### Best Overall Stack (if building a product)
 
@@ -332,10 +392,21 @@ git clone https://github.com/langflow-ai/langflow.git
 # Chainlit (Apache 2.0)
 git clone https://github.com/Chainlit/chainlit.git
 
-# Jan (Apache 2.0) - Desktop only, no MCP/agents
-git clone https://github.com/janhq/jan.git
+# Vercel AI SDK (Apache 2.0) - SDK only, build your own UI
+git clone https://github.com/vercel/ai.git
+
+# HuggingChat chat-ui (Apache 2.0)
+git clone https://github.com/huggingface/chat-ui.git
+
+# PrivateGPT (Apache 2.0) - RAG focused
+git clone https://github.com/zylon-ai/private-gpt.git
+
+# Botpress (MIT)
+git clone https://github.com/botpress/botpress.git
 
 # TIER 2: Check license restrictions before commercial use
+# WARNING: Jan is AGPL-3.0 - NOT suitable for closed-source commercial use
+# git clone https://github.com/janhq/jan.git
 
 # LobeChat (Apache 2.0 + restrictions)
 git clone https://github.com/lobehub/lobe-chat.git
